@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" >
+  <meta name="viewport" content="width=device-width,initial-scale=1" >
+  <title>Painel Administrativo — Nosso Lar</title>
+  <link rel="stylesheet" href="css/admin.css" >
+</head>
+<body>
+  <header class="painel-header">
+    <h1>Painel Administrativo</h1>
+    <button id="logout">Sair</button>
+  </header>
+
+    <section class="card">
+      <h2>Gerenciamento</h2>
+      <button onclick="window.location.href='admin-avisos.html'">Gerenciar Avisos</button>
+      <button onclick="window.location.href='admin-despesas.html'">Gerenciar Despesas</button>
+      <h2>Projetos</h2>
+      <button onclick="window.location.href='admin-projetos.html'">Gerenciar Projetos</button>
+      
+    </section>
+
+    <section class="card">
+      <h2>Relatório de Contribuintes</h2>
+      <button id="exportCsvBtn" class="btn">Exportar CSV</button>
+      <table id="tabelaContribuintes">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>CPF</th>
+            <th>E-mail</th>
+            <th>Valor (R$)</th>
+            <th>Endereço</th>
+            <th>Data</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- linhas preenchidas via JS -->
+        </tbody>
+      </table>
+    </section>
+
+
+    <section class="card">
+      <h2>Editar conteúdo do site</h2>
+      <!-- container que o admin-content.js vai montar dinamicamente -->
+      <div id="admin-sitecontent"></div>
+      <p style="margin-top:1rem"><button onclick="nossolarContent.resetToDefault()" class="btn">Restaurar conteúdo padrão</button></p>
+    </section>
+
+    <!-- importar o script (certifique-se do caminho correto) -->
+    <script src="admin-content.js"></script>
+
+
+  <script src="admin.js"></script>
+  <script>
+    if (localStorage.getItem('logado') !== 'true') {
+      window.location.href = 'login.html';
+    }
+    document.getElementById('logout').addEventListener('click', () => {
+      localStorage.removeItem('logado');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" >
+  <meta name="viewport" content="width=device-width,initial-scale=1" >
+  <title>Login — Painel Administrativo</title>
+  <link rel="stylesheet" href="css/admin.css" >
+</head>
+<body>
+  <main class="login-container">
+    <h1>Área Administrativa</h1>
+    <form id="form-login">
+      <label for="usuario">Usuário</label>
+      <input type="text" id="usuario" required >
+      <label for="senha">Senha</label>
+      <input type="password" id="senha" required >
+      <button type="submit">Entrar</button>
+    </form>
+
+    <!-- Botão de voltar à página inicial -->
+    <button id="btn-voltar" class="btn-voltar">← Voltar à Página Inicial</button>
+
+  </main>
+
+  <script src="admin.js"></script>
+  <script>
+    document.getElementById('form-login').addEventListener('submit', e => {
+      e.preventDefault();
+      const user = document.getElementById('usuario').value;
+      const senha = document.getElementById('senha').value;
+      if (user === 'admin' && senha === '1234') {
+        localStorage.setItem('logado', 'true');
+        window.location.href = 'painel.html';
+      } else {
+        alert('Usuário ou senha incorretos!');
+      }
+    });
+
+    // Ação do botão de voltar
+    document.getElementById('btn-voltar').addEventListener('click', () => {
+      window.location.href = '../index.html';
+    });
+
+  </script>
+</body>
+</html>

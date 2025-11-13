@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" >
+  <meta name="viewport" content="width=device-width,initial-scale=1" >
+  <meta name="description" content="Nosso Lar - Casa de Apoio. Acolhimento, cuidado e dignidade para idosos." >
+  <title>Nosso Lar - Casa de Apoio</title>
+  <link rel="stylesheet" href="style.css" >
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="site-header"> 
+    <div class="container header-inner">  </div>
+      <div class="header">
+        <a href="index.html" class="logo-left">
+          <img src="imagens/nossolargif.gif" alt="Nosso Lar">
+        </a>
+        <a href="index.html" class="logo-right">
+          <img src="imagens/logo.png" alt="Nosso Lar - Casa de Apoio logo">
+        </a>
+      </div>
+     
+      <nav class="main-nav"  aria-label="Navegação principal">
+        <ul class="menu">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="projetos.html">Projetos</a></li>
+          <li><a href="cadastro.html">Doar / Cadastro</a></li>
+          <li><a href="contribuintes.html">Contribuintes</a></li>
+          <li><a href="admin/login.html">Admin</a></li>
+        </ul>
+      </nav>
+  </header> 
+
+  <main id="main" class="container">
+
+    <!-- SEÇÃO PRINCIPAL -->
+    <!-- Card principal (sobre) - ajuste seu HTML existente -->
+    <section class="hero card">
+      <div class="hero-left">
+        <h1 id="sobre-titulo">Nosso Lar — Casa de Apoio</h1>
+        <p id="sobre-texto">Oferecemos um lar seguro, ...</p>
+        <div class="hero-ctas"> ... </div>
+      </div>
+
+      <aside class="hero-card">
+        <h3 id="meta-titulo">Meta atual</h3>
+        <p id="meta-texto">Manutenção da Casa — IPTU, energia, alimentos e medicamentos.</p>
+        <div class="meta-amount">
+          <strong id="meta-valor">R$ 250.000,00</strong>
+          <small id="meta-nota">Meta anual</small>
+        </div>
+        <div class="mt"><a class="btn" href="cadastro.html">Doar agora</a></div>
+      </aside>
+
+      <!-- opcional imagem do sobre -->
+      <img id="sobre-imagem" src="" alt="Sobre imagem" style="display:none; max-width:300px; border-radius:8px">
+    </section>
+
+    <!-- Histórico -->
+    <section class="card" id="historico">
+      <h2>Histórico de Conquistas e Organização</h2>
+      <p>...</p>
+      <ul id="historico-list">
+        <!-- entries injected here -->
+      </ul>
+    </section>
+
+    <!-- EQUIPE -->
+    <section class="hero card equipe" id="equipe">
+      <div class="hero-left">
+        <h2 id="equipe-titulo">Equipe de Profissionais</h2>
+        <p id="equipe-texto">
+          Nosso trabalho é conduzido por uma equipe dedicada de voluntários e profissionais comprometidos em promover o bem-estar e o acolhimento de todos os atendidos.
+        </p>
+      </div>
+
+      <aside class="hero-card">
+        <h3>Nossa Missão</h3>
+        <p>Trabalhar em conjunto para garantir o melhor cuidado e acolhimento às pessoas que precisam de apoio.</p>
+      </aside>
+
+      <!-- imagem opcional da equipe -->
+      <img id="equipe-imagem" src="" alt="Equipe" style="display:none; max-width:300px; border-radius:8px">
+    </section>
+    <script>
+    
+      // --- carregar card Equipe ---
+  (function carregarEquipe() {
+    const content = JSON.parse(localStorage.getItem('nossolar_sitecontent') || '{}');
+    const equipe = content.equipe || {};
+
+    const tituloEl = document.getElementById('equipe-titulo');
+    const textoEl = document.getElementById('equipe-texto');
+    const imagemEl = document.getElementById('equipe-imagem');
+
+    const miniTituloEl = document.querySelector('#equipe .hero-card h3');
+    const miniTextoEl = document.querySelector('#equipe .hero-card p');
+
+    if (tituloEl && equipe.titulo) tituloEl.textContent = equipe.titulo;
+    if (textoEl && equipe.texto) textoEl.textContent = equipe.texto;
+
+    if (miniTituloEl && equipe.miniTitulo) miniTituloEl.textContent = equipe.miniTitulo;
+    if (miniTextoEl && equipe.miniTexto) miniTextoEl.textContent = equipe.miniTexto;
+
+    if (imagemEl) {
+      if (equipe.imagem) {
+        imagemEl.src = equipe.imagem;
+        imagemEl.style.display = 'block';
+      } else {
+        imagemEl.style.display = 'none';
+      }
+    }
+  })();
+
+
+    </script>
+  
+
+
+    <!-- RELATÓRIO DE TRANSPARÊNCIA -->
+    <section class="card" id="transparencia">
+      <h2>Relatório de Transparência</h2>
+      <p>A transparência é um de nossos maiores compromissos...</p>
+      <table class="tabela-transparencia">
+        <thead>
+          <tr>
+            <th>Descrição</th>
+            <th>Valor Mensal</th>
+          </tr>
+        </thead>
+        <tbody id="tabela-despesas">
+          <!-- Despesas geradas dinamicamente -->
+        </tbody>
+      </table>
+      <p><strong>Total mensal estimado:</strong> <span id="total-transparencia">R$ 0,00</span></p>
+    </section>
+
+    <!-- BLOG E AVISOS -->
+    <section class="card" id="blog">
+      <h2>Blog e Avisos</h2>
+      <div id="lista-avisos">
+        <!-- Avisos dinâmicos -->
+      </div>
+    </section>
+
+    <!-- SEJA UM VOLUNTÁRIO -->
+      <section class="card volunteer-section" aria-labelledby="vol-title">
+        <h2 id="vol-title">Seja um Voluntário</h2>
+        <p>
+          Junte-se a nós e faça a diferença na vida dos nossos idosos. Oferecemos diversas oportunidades de voluntariado, desde atividades recreativas até apoio administrativo.
+          Ligue para <strong>+55 (41) 98904-5041</strong> ou envie uma mensagem pelo 
+          <a href="https://wa.me/5541989045041?text=Ol%C3%A1,+quero+me+voluntariar+no+projeto+Nosso+Lar!" target="_blank">
+            <strong>WhatsApp</strong>
+          </a>. Você também pode nos contatar através do email: contato@nossacasacuritiba.org.br.
+        </p>
+      </section>
+
+      <!-- No final do body, chame applySiteContentToIndex (caminho conforme seu arquivo) -->
+    <script src="admin-content.js"></script>
+    <script>
+      // aplica conteúdo salvo (ou default) na index
+      if (window.applySiteContentToIndex) applySiteContentToIndex();
+
+      // lê conteúdo do localStorage
+      const content = JSON.parse(localStorage.getItem('nossolar_sitecontent') || '{}');
+
+      // renderiza histórico de conquistas
+      const historicoList = document.getElementById("historico-list");
+      const historico = Array.isArray(content.historico) ? content.historico : [];
+      if (historicoList && historico.length) {
+        historicoList.innerHTML = '';
+        historico.forEach(h => {
+          const li = document.createElement('li');
+          li.textContent = `${h.ano} — ${h.texto}`; // mostra o ano + texto
+          historicoList.appendChild(li);
+        });
+      }
+
+      // renderiza conteúdo do card Apresentação (Sobre)
+      const sobreTituloEl = document.getElementById("sobre-titulo");
+      const sobreTextoEl = document.getElementById("sobre-texto");
+      const sobreImagemEl = document.getElementById("sobre-imagem");
+
+      if (content.sobre) {
+        if (sobreTituloEl) sobreTituloEl.textContent = content.sobre.titulo || '';
+        if (sobreTextoEl) sobreTextoEl.textContent = content.sobre.texto || '';
+        if (sobreImagemEl && content.sobre.imagem) {
+          sobreImagemEl.src = content.sobre.imagem;
+          sobreImagemEl.style.display = 'block';
+        }
+      }
+
+
+      // --- renderiza conteúdo do card Meta Atual ---
+      const metaTituloEl = document.getElementById("meta-titulo");
+      const metaTextoEl = document.getElementById("meta-texto");
+      const metaValorEl = document.getElementById("meta-valor");
+      const metaNotaEl = document.getElementById("meta-nota");
+      if (content.meta) {
+        if (metaTituloEl) metaTituloEl.textContent = content.meta.titulo || '';
+        if (metaTextoEl) metaTextoEl.textContent = content.meta.texto || '';
+        if (metaValorEl) metaValorEl.textContent = content.meta.valor || '';
+        if (metaNotaEl) metaNotaEl.textContent = content.meta.nota || '';
+      }
+
+
+    
+    </script>
+
+
+
+
+
+  <a class="whatsapp" href="https://wa.me/5541989045041?text=Olá!%20Gostaria%20de%20saber%20mais%20sobre%20a%20casa%20de%20apoio%20Nosso%20Lar!" target="_blank">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.272-.099-.47-.148-.669.15-.198.297-.767.967-.94 1.164-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.654-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.173.198-.298.298-.497.099-.198.05-.372-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.007-.372-.009-.57-.009-.198 0-.52.074-.793.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.718 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
+    </svg>
+    <span>Envie um WhatsApp</span>
+  </a>
+
+
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Av. Pres. Kennedy, 4121 - Portão, Curitiba - PR, 80610-010</div>
+      <div>📞 +55 (41) 98904-5041 • 📧 contato@nossacasacuritiba.org.br</div>
+      <div>© <span id="year"></span> Nosso Lar — Casa de Apoio</div>
+    </div>
+  </footer>
+</body>
+</html>

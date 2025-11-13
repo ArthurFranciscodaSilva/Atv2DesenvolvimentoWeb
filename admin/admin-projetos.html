@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" >
+  <meta name="viewport" content="width=device-width,initial-scale=1" >
+  <title>Admin — Projetos</title>
+  <link rel="stylesheet" href="css/admin.css" >
+</head>
+<body>
+<header class="painel-header">
+  <h1>Gerenciar Projetos</h1>
+  <button id="voltar">Voltar</button>
+</header>
+
+<main class="container">
+  <section class="card">
+    <h2>Lista de Projetos</h2>
+    <ul id="lista-projetos"></ul>
+  </section>
+
+  <section class="card">
+    <h2>Adicionar / Editar Projeto</h2>
+    <form id="formProjeto">
+      <label>Título do Projeto</label>
+      <input type="text" id="projTitulo" required>
+
+      <label>Descrição Curta</label>
+      <textarea id="projDescricao" rows="3" required></textarea>
+
+      <label>Imagem (URL)</label>
+      <input type="text" id="projImagem" placeholder="ex: imagens/nome.jpg" required>
+
+      <button type="submit" id="submitProjeto">Salvar Projeto</button>
+      <button type="button" id="cancelEditProjeto" class="d-none">Cancelar Edição</button>
+    </form>
+  </section>
+</main>
+
+<script>
+if (localStorage.getItem('logado') !== 'true') window.location.href = 'login.html';
+
+document.getElementById('voltar').addEventListener('click', ()=>window.location.href='painel.html');
+
+const lista = document.getElementById('lista-projetos');
+const form = document.getElementById('formProjeto');
+let editingId = null;
+
+function renderProjetos() {
+  const projetos = JSON.parse(localStorage.getItem('projetos')||'[]');
+  lista.innerHTML = '';
+  if(projetos.length===0){ lista.innerHTML='<li>Nenhum projeto cadastrado.</li>'; return; }
+  projetos.forEach(p=>{
+    const li = document.createElement('li');
+    li.style.marginBottom='0.5rem';
+    li.innerHTML=`<strong>${p.titulo}</strong> - ${p.descricao} 
+      <button class="btn small" onclick="editProjeto('${p.id}')">Editar</button>
+      <button class="btn small danger" onclick="deleteProjeto('${p.id}')">Excluir</button>`;
+    lista.appendChild(li);
+  });
+}
+
+function editProjeto(id){
+  const projetos = JSON.parse(localStorage.getItem('projetos')||'[]');
+  const p = projetos.find(x=>x.id===id);
+  if(!p) return;
+  editingId = id;
+  document.getElementById('projTitulo').value = p.titulo;
+  document.getElementById('projDescricao').value = p.descricao;
+  document.getElementById('projImagem').value = p.imagem;
+  document.getElementById('submitProjeto').textContent='Salvar alterações';
+  document.getElementById('cancelEditProjeto').classList.remove('d-none');
+}
+
+function deleteProjeto(id){
+  if(!confirm('Deseja realmente excluir este projeto?')) return;
+  let projetos = JSON.parse(localStorage.getItem('projetos')||'[]');
+  projetos = projetos.filter(p=>p.id!==id);
+  localStorage.setItem('projetos', JSON.stringify(projetos));
+  renderProjetos();
+}
+
+form.addEventListener('submit', e=>{
+  e.preventDefault();
+  const titulo = document.getElementById('projTitulo').value.trim();
+  const descricao = document.getElementById('projDescricao').value.trim();
+  const imagem = document.getElementById('projImagem').value.trim();
+  if(!titulo || !descricao || !imagem) { alert('Preencha todos os campos'); return; }
+
+  let projetos = JSON.parse(localStorage.getItem('projetos')||'[]');
+
+  if(editingId){
+    const idx = projetos.findIndex(p=>p.id===editingId);
+    if(idx>-1) projetos[idx] = {...projetos[idx], titulo, descricao, imagem};
+    editingId = null;
+    document.getElementById('submitProjeto').textContent='Salvar Projeto';
+    document.getElementById('cancelEditProjeto').classList.add('d-none');
+  } else {
+    projetos.push({id:Date.now().toString(), titulo, descricao, imagem});
+  }
+
+  localStorage.setItem('projetos', JSON.stringify(projetos));
+  form.reset();
+  renderProjetos();
+});
+
+document.getElementById('cancelEditProjeto').addEventListener('click', ()=>{
+  editingId=null; form.reset();
+  document.getElementById('submitProjeto').textContent='Salvar Projeto';
+  document.getElementById('cancelEditProjeto').classList.add('d-none');
+});
+
+renderProjetos();
+</script>
+</body>
+</html>

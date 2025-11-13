@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" >
+  <meta name="viewport" content="width=device-width,initial-scale=1" >
+  <meta name="description" content="Doações e cadastro — Nosso Lar" >
+  <title>Doar / Cadastro — Nosso Lar</title>
+  <link rel="stylesheet" href="style.css" >
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="site-header" >
+    <div class="container header-inner">
+      <div class="logo"><a href="index.html"><img src="imagens/logo.png" alt="logo"></a></div>
+      <nav class="main-nav"  aria-label="Navegação">
+        <ul class="menu">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="projetos.html">Projetos</a></li>
+          <li><a href="cadastro.html" aria-current="page">Doar / Cadastro</a></li>
+          <li><a href="contribuintes.html">Contribuintes</a></li>
+          <li><a href="admin/login.html">Admin</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container cadastro-layout">
+    <!-- Imagem esquerda -->
+    <img src="imagens/doe-animacao.gif" alt="Animação de doação" class="side-img left">
+
+    <!-- Formulário -->
+    <form id="formDoacao" class="form-card" novalidate>
+      <h1>Doar e se cadastrar</h1>
+      <p>Ao doar você garante manutenção da casa: IPTU, alimentação, medicamentos e cuidados.</p>
+
+      <h2>Formulário de doação</h2>
+      <div class="form-grid">
+        <label for="doadorNome">Nome completo*</label>
+        <input id="doadorNome" name="doadorNome" required placeholder="Seu nome completo" >
+
+        <label for="doadorCPF">CPF</label>
+        <input id="doadorCPF" name="doadorCPF" maxlength="14" placeholder="000.000.000-00" >
+
+        <label for="doadorEmail">E-mail*</label>
+        <input id="doadorEmail" name="doadorEmail" type="email" required placeholder="seu@exemplo.com" >
+
+        <label for="valorDoacao">Valor (R$)*</label>
+        <select id="valorDoacao" name="valorDoacao" required>
+          <option value="">Selecione</option>
+          <option value="20">R$20</option>
+          <option value="50">R$50</option>
+          <option value="100">R$100</option>
+          <option value="200">R$200</option>
+        </select>
+
+        <label for="doadorCEP">CEP</label>
+        <input id="doadorCEP" name="doadorCEP" maxlength="9" placeholder="80810-250" >
+
+        <label for="doadorRua">Rua</label>
+        <input id="doadorRua" name="doadorRua" placeholder="Rua..." >
+
+        <label for="doadorNumero">Número</label>
+        <input id="doadorNumero" name="doadorNumero" placeholder="Número" >
+
+        <label for="doadorBairro">Bairro</label>
+        <input id="doadorBairro" name="doadorBairro" placeholder="Bairro..." >
+
+        <label for="doadorCidade">Cidade</label>
+        <input id="doadorCidade" name="doadorCidade" placeholder="Cidade..." >
+
+        <label for="doadorEstado">Estado (UF)</label>
+        <input id="doadorEstado" name="doadorEstado" maxlength="2" placeholder="UF" >
+      </div>
+
+      <div class="form-actions">
+        <button id="submitBtn" class="btn" type="submit">Cadastrar doação</button>
+        <button type="button" id="cancelEditBtn" class="btn secondary d-none">Cancelar edição</button>
+        <button type="button" id="pixBtn" class="btn secondary">Pagar via PIX</button>
+      </div>
+
+      <div id="pixWrap" class="pix-wrap">
+        <h4>Escaneie o QR Code para doar via PIX:</h4>
+        <img src="imagens/QR.jpg.jpg" alt="QR Code PIX" class="pixcode">
+        <p class="muted-note">Após a confirmação, volte ao site e registre seu nome para aparecer na lista de contribuintes.</p>
+      </div>
+    </form>
+    
+
+    <!-- Imagem direita -->
+    <img src="imagens/nossolaranimacao.gif" alt="Outra animação" class="side-img right">
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Av. Pres. Kennedy, 4121 - Portão, Curitiba - PR, 80610-010</div>
+      <div>📞 +55 (41) 98904-5041 • 📧 contato@nossacasacuritiba.org.br</div>
+      <div>© <span id="year-3"></span> Nosso Lar — Casa de Apoio</div>
+    </div>
+  </footer>
+</body>
+</html>

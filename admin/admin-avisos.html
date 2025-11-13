@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" >
+  <meta name="viewport" content="width=device-width,initial-scale=1" >
+  <title>Gerenciar Avisos</title>
+  <link rel="stylesheet" href="css/admin.css" >
+</head>
+<body>
+  <main class="admin-container">
+    <h1>Gerenciar Avisos</h1>
+
+    <form id="form-aviso">
+      <label>Título:</label>
+      <input type="text" id="titulo" required >
+
+      <label>Texto:</label>
+      <textarea id="texto" required></textarea>
+
+      <button type="submit">Adicionar Aviso</button>
+    </form>
+
+    <h2>Lista de Avisos</h2>
+    <ul id="lista-avisos"></ul>
+
+    <button class="btn-voltar" onclick="window.location.href='painel.html'">← Voltar ao Painel</button>
+  </main>
+
+  <script src="admin.js"></script>
+  <script>
+    carregarAvisos();
+
+    document.getElementById("form-aviso").addEventListener("submit", e => {
+      e.preventDefault();
+      const titulo = document.getElementById("titulo").value.trim();
+      const texto = document.getElementById("texto").value.trim();
+      if (titulo && texto) {
+        adicionarAviso({ titulo, texto });
+        document.getElementById("form-aviso").reset();
+        carregarAvisos();
+      }
+    });
+  </script>
+</body>
+</html>

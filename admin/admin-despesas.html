@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" >
+  <meta name="viewport" content="width=device-width,initial-scale=1" >
+  <title>Gerenciar Despesas</title>
+  <link rel="stylesheet" href="css/admin.css" >
+</head>
+<body>
+  <main class="admin-container">
+    <h1>Gerenciar Despesas</h1>
+
+    <form id="form-despesa">
+      <label>Descrição:</label>
+      <input type="text" id="descricao" required >
+
+      <label>Valor (R$):</label>
+      <input type="number" id="valor" required >
+
+      <button type="submit">Adicionar Despesa</button>
+    </form>
+
+    <h2>Lista de Despesas</h2>
+    <ul id="lista-despesas"></ul>
+
+    <button class="btn-voltar" onclick="window.location.href='painel.html'">← Voltar ao Painel</button>
+  </main>
+
+  <script src="admin.js"></script>
+  <script>
+    carregarDespesas();
+
+    document.getElementById("form-despesa").addEventListener("submit", e => {
+      e.preventDefault();
+      const descricao = document.getElementById("descricao").value.trim();
+      const valor = parseFloat(document.getElementById("valor").value);
+      if (descricao && !isNaN(valor)) {
+        adicionarDespesa({ descricao, valor });
+        document.getElementById("form-despesa").reset();
+        carregarDespesas();
+      }
+    });
+  </script>
+</body>
+</html>

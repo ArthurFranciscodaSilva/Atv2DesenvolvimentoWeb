@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" >
+<meta name="viewport" content="width=device-width,initial-scale=1" >
+<meta name="description" content="Projetos da Casa de Apoio Nosso Lar" >
+<title>Projetos — Nosso Lar</title>
+<link rel="stylesheet" href="style.css" >
+<script defer src="script.js"></script>
+</head>
+<body>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const projects = JSON.parse(localStorage.getItem("projetos")) || defaultProjects;
+  const grid = document.querySelector(".projects-grid");
+  grid.innerHTML = "";
+
+  projects.forEach(p => {
+    const article = document.createElement("article");
+    article.className = "project-item card";
+    article.innerHTML = `
+      <img src="${p.imagem}" alt="${p.titulo}">
+      <div>
+        <h3>${p.titulo}</h3>
+        <p>${p.descricao}</p>
+        
+      </div>
+    `;
+    grid.appendChild(article);
+  });
+});
+</script>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="header">
+      <a href="index.html" class="logo-left">
+        <img src="imagens/nossolargif.gif" alt="Nosso Lar">
+      </a>
+      <a href="index.html" class="logo-right">
+        <img src="imagens/logo.png" alt="Nosso Lar - Casa de Apoio logo">
+      </a>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegação principal">
+      <ul class="menu">
+        <li><a href="index.html">Início</a></li>
+        <li><a href="projetos.html" aria-current="page">Projetos</a></li>
+        <li><a href="cadastro.html">Doar / Cadastro</a></li>
+        <li><a href="contribuintes.html">Contribuintes</a></li>
+        <li><a href="admin/login.html">Admin</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="container" id="main">
+  <h1>Projetos da Nossa Casa</h1>
+  <p>Conheça as atividades promovidas para o bem-estar dos acolhidos.</p>
+
+  <section class="projects-grid" aria-label="Lista de projetos">
+
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div>Av. Pres. Kennedy, 4121 - Portão, Curitiba - PR, 80610-010</div>
+    <div>📞 +55 (41) 98904-5041 • 📧 contato@nossacasacuritiba.org.br</div>
+    <div>© <span id="year-2"></span> Nosso Lar — Casa de Apoio</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year-2').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
